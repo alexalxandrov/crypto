@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "site": "https://aave.com",
+    "opportunities": []
+  },
+  {
+    "site": "https://compound.finance",
+    "opportunities": []
+  },
+  {
+    "site": "https://uniswap.org",
+    "opportunities": []
+  },
+  {
+    "site": "https://curve.fi",
+    "opportunities": [
+      "POOL CREATION",
+      "Total Deposits:"
+    ]
+  },
+  {
+    "site": "https://pancakeswap.com",
+    "opportunities": [
+      "Trade, earn and build in one stack",
+      "Provide Liquidity",
+      "Power the markets people trade on. Supply liquidity and earn fees.",
+      "Finds the smartest route across pools. Trade tokens at the best prices.",
+      "Buy low, sell high. Set a target price and earn yield while you wait."
+    ]
+  },
+  {
+    "site": "https://lido.fi",
+    "opportunities": [
+      "staking\u00a0with",
+      "Lend ETH, backed exclusively by Lido stETH. Withdraw anytime as ETH or wstETH, depending on available liquidity.",
+      "Available Liquidity",
+      "Guardians are tasked with screening every new collateral deposit for hacked, stolen or illicit funds during a maturation window, before it can be borrowed against. They can never freeze or move assets.",
+      "An exit stays open to lenders even if liquidity runs short. Any shortfall can be paid out in borrower collateral, taken from the positions with the highest LTV."
+    ]
+  }
+]

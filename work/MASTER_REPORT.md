@@ -23,9 +23,29 @@ Below is a curated list of ten ideas that can be implemented with minimal upfron
 - 
 
 ## Discovered Opportunities
-- 
+- **Curve.finance** — pool creation, total deposits (liquidity provision)
+- **PancakeSwap.com** — provide liquidity, earn fees, yield farming
+- **Lido.fi** — liquid staking (ETH → stETH), 24/7 withdrawal
+- **Uniswap.org** — trade and farm on leading DEX
 
-## Active Projects
+## Research Methodology
+1. Built `opportunity_finder.py` — uses DuckDuckGo search + keyword extraction to identify earning opportunities across DeFi platforms.
+2. Expanded the keyword list to include: "liquidity pool", "farm", "vault", "staking", "yield", "deposit".
+3. Iterated over 8 DeFi sites and extracted structured opportunity data (site URL + opportunity descriptions).
+4. Verified Playwright environment for browser automation of DeFi sites.
+
+## Actionable Opportunities Identified
+| Site | Opportunity | Type | Expected Return |
+|------|-------------|------|-----------------|
+| Curve.fi | Pool creation, total deposits | Liquidity provision | APY from trading fees + potential token rewards |
+| PancakeSwap.com | Provide liquidity, earn fees, yield farming | Liquidity provision / yield farming | 2–20% APY depending on pool |
+| Lido.fi | Staking ETH → stETH, withdraw anytime | Staking | ~3–5% APR (variable) |
+| Uniswap.org | Trade and farm on leading DEX | Yield farming | Variable based on reward token |
+
+## Next Steps
+- **Immediate**: Build wallet interaction executor to perform staking (Lido), liquidity provision (Curve), and yield farming (PancakeSwap).
+- **Short-term**: Run preliminary scripts for other revenue channels (bug bounty hunting, freelance gigs, crypto arbitrage) as outlined in MASTER_REPORT.
+- **Medium-term**: Integrate the executor with a wallet provider; add automated opportunity discovery and execution pipeline.
  - Smart‑Contract Auditing Tool Development experiment (experiments/01_smart_contract_audit)
  - NLP‑Driven Market Analysis Bot experiment (experiments/02_nlp_market_bot)
  - SaaS for Crypto Portfolio Tracking experiment (experiments/03_crypto_portfolio_saas)

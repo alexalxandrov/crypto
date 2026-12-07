@@ -13,7 +13,10 @@ DEFI_SITES = [
     "https://compound.finance",
     "https://uniswap.org",
     "https://curve.fi",
-    "https://yearn.finance",
+    "https://sushiswap.org",
+    "https://pancakeswap.com",
+    "https://lido.fi",
+    "https://dao-staking.com",
 ]
 
 
@@ -22,8 +25,9 @@ def extract_opportunities(page, url):
     opportunities = []
     try:
         text = page.inner_text("body")
-        lines = [l.strip() for l in text.split("\n") if len(l.strip()) > 20]
-        keywords = ["staking", "yield", "reward", "earn", "APR", "annual percentage", "deposit", "liquidity"]
+        lines = [l.strip() for l in text.split("\n") if len(l.strip()) > 10]
+        keywords = ["staking", "yield", "reward", "earn", "APR", "annual percentage", "deposit", "liquidity",
+                    "liquidity pool", "liquidity mining", "farm", "vault", "pool"]
         for line in lines:
             lower = line.lower()
             if any(kw in lower for kw in keywords):
@@ -42,14 +46,17 @@ def main():
             try:
                 page = browser.new_page()
                 page.goto(site, timeout=15000)
-                if page.status == 200:
-                    print(f"Page loaded: {page.title()}")
+                # Wait a bit for content to load
+                page.wait_for_timeout(1000)
+                title = page.title()
+                print(f"Page title: {title}")
+                if title and len(title) > 5:
                     opps = extract_opportunities(page, site)
                     for opp in opps[:5]:
                         print(f"  - {opp[:120]}")
                     results.append({"site": site, "opportunities": opps[:5]})
                 else:
-                    print(f"Failed to load: status {page.status}")
+                    print("Page did not load properly")
             except Exception as e:
                 print(f"Error visiting {site}: {e}")
         browser.close()
