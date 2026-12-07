@@ -1,0 +1,53 @@
+============================================================
+CRYPTO INCOME AGENT - ANALYSIS REPORT
+Generated: 2026-12-07T21:59:18.984138
+============================================================
+
+
+Wallet: Ethereum/EVM: 0x7bC01f56b42fC568A7c02afa4D580A5e91E04F2D
+Network: unknown
+Timestamp: 2026-12-07T21:59:18.984073
+Balance Info: {
+  "balance": 0,
+  "network": "unknown",
+  "error": "No helper available"
+}
+
+No income opportunities detected.
+
+Wallet: Bitcoin: bc1qzdjwkfpd6ty4kknq6qs3zpz2d6raznaucny73r
+Network: unknown
+Timestamp: 2026-12-07T21:59:18.984111
+Balance Info: {
+  "balance": 0,
+  "network": "unknown",
+  "error": "No helper available"
+}
+
+No income opportunities detected.
+
+Wallet: Solana: 4bnRY7vUYRcGXNngXzZvCSNU43ZuYwYmE8anFD3dQibM
+Network: unknown
+Timestamp: 2026-12-07T21:59:18.984122
+Balance Info: {
+  "balance": 0,
+  "network": "unknown",
+  "error": "No helper available"
+}
+
+No income opportunities detected.
+
+Wallet: TRON: TLAPdMYkxWvDWKc4wCo3HAVmRbDbJegCZ1
+Network: unknown
+Timestamp: 2026-12-07T21:59:18.984132
+Balance Info: {
+  "balance": 0,
+  "network": "unknown",
+  "error": "No helper available"
+}
+
+No income opportunities detected.
+
+============================================================
+SUMMARY: 4 wallets analyzed, 0 total opportunities
+============================================================

@@ -1,2 +1,32 @@
-\nimport json, pathlib, argparse
-\nTASKS_PATH = pathlib.Path('tasks.json')\n\n\ndef load_tasks():\n    if not TASKS_PATH.exists():\n        raise FileNotFoundError('tasks.json not found in current directory')\n    return json.loads(TASKS_PATH.read_text(encoding='utf-8'))\n\n\ndef print_summary(tasks):\n    print('=== Task Summary ===')\n    for title, content in tasks.items():\n        preview = content[:200] + ('...' if len(content) > 200 else '')\n        print(f"\n## {title}\n{preview}")\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='Crypto Agent helper')\n    parser.add_argument('--list', action='store_true', help='List all sections')\n    args = parser.parse_args()\n    tasks = load_tasks()\n    if args.list:\n        print_summary(tasks)\n    else:\n        print('No action specified. Use --list to show tasks.')\n\nif __name__ == '__main__':\n    main()\n
+import json
+import pathlib
+import argparse
+
+TASKS_PATH = pathlib.Path('tasks.json')
+
+
+def load_tasks():
+    if not TASKS_PATH.exists():
+        raise FileNotFoundError('tasks.json not found in current directory')
+    return json.loads(TASKS_PATH.read_text(encoding='utf-8'))
+
+
+def print_summary(tasks):
+    print('=== Task Summary ===')
+    for title, content in tasks.items():
+        preview = content[:200] + ('...' if len(content) > 200 else '')
+        print(f"\n## {title}\n{preview}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Crypto Agent helper')
+    parser.add_argument('--list', action='store_true', help='List all sections')
+    args = parser.parse_args()
+    tasks = load_tasks()
+    if args.list:
+        print_summary(tasks)
+    else:
+        print('No action specified. Use --list to show tasks.')
+
+if __name__ == '__main__':
+    main()
