@@ -34,14 +34,20 @@ def read_addresses(filepath: str) -> List[str]:
             for line in f:
                 line = line.strip()
                 if line and not line.startswith("#"):
-                    addresses.append(line)
+                    # Address may be prefixed with network label (e.g. "Ethereum/EVM: 0x...")
+                    # Extract the actual address part
+                    if ":" in line:
+                        address = line.split(":", 1)[-1].strip()
+                    else:
+                        address = line
+                    addresses.append(address)
     except FileNotFoundError:
         print(f"Error: {filepath} not found")
         return []
     return addresses
 
 
-def get_wallet_balance(address: str, network: str = "ethereum") -> Dict:
+def _get_wallet_balance(address: str, network: str = "ethereum") -> Dict:
     """Get wallet balance and basic info from blockchain."""
     if HAS_HELPER:
         try:
@@ -53,7 +59,7 @@ def get_wallet_balance(address: str, network: str = "ethereum") -> Dict:
     return {"balance": 0, "network": network, "error": "No helper available"}
 
 
-def get_blockchain_info(address: str) -> Dict:
+def _get_blockchain_info(address: str) -> Dict:
     """Get blockchain information for the address."""
     if HAS_HELPER:
         try:
@@ -97,6 +103,31 @@ def check_staking_opportunities(address: str, network: str) -> List[Dict]:
             "address": address,
             "description": "Check liquid staking options"
         })
+    elif network == "polygon":
+        protocols = [
+            ("MATIC Staking", "https://api.polygon.finance/stake"),
+            ("Lido for Polygon", "https://api.lido.fi/v2/polygon"),
+        ]
+        for name, url in protocols:
+            opportunities.append({
+                "type": "staking",
+                "protocol": name,
+                "url": url,
+                "address": address,
+                "description": f"Check {name} staking opportunities"
+            })
+    elif network == "avalanche":
+        protocols = [
+            ("Avalanche Staking", "https://api.avax.network/stake"),
+        ]
+        for name, url in protocols:
+            opportunities.append({
+                "type": "staking",
+                "protocol": name,
+                "url": url,
+                "address": address,
+                "description": f"Check {name} staking opportunities"
+            })
     return opportunities
 
 
@@ -125,6 +156,31 @@ def check_yield_farming_opportunities(address: str, network: str) -> List[Dict]:
             "address": address,
             "description": "Check Solana yield farming pools"
         })
+    elif network == "polygon":
+        protocols = [
+            ("Aave", "https://api.aave.com/v3/market"),
+            ("QuickSwap", "https://api.quickswap.org/pools"),
+        ]
+        for name, url in protocols:
+            opportunities.append({
+                "type": "yield_farming",
+                "protocol": name,
+                "url": url,
+                "address": address,
+                "description": f"Check {name} yield farming pools"
+            })
+    elif network == "avalanche":
+        protocols = [
+            ("Trader Joe", "https://api.traderjoe.com/v1/pools"),
+        ]
+        for name, url in protocols:
+            opportunities.append({
+                "type": "yield_farming",
+                "protocol": name,
+                "url": url,
+                "address": address,
+                "description": f"Check {name} yield farming pools"
+            })
     return opportunities
 
 
@@ -155,6 +211,22 @@ def check_airdrop_opportunities(address: str, network: str) -> List[Dict]:
             "address": address,
             "description": "Check Bitcoin ecosystem airdrops"
         })
+    elif network == "polygon":
+        opportunities.append({
+            "type": "airdrop",
+            "protocol": "Polygon Airdrops",
+            "url": "https://aidedrop.com/polygon",
+            "address": address,
+            "description": "Check Polygon airdrop opportunities"
+        })
+    elif network == "avalanche":
+        opportunities.append({
+            "type": "airdrop",
+            "protocol": "Avalanche Airdrops",
+            "url": "https://aidedrop.com/avalanche",
+            "address": address,
+            "description": "Check Avalanche airdrop opportunities"
+        })
     return opportunities
 
 
@@ -182,6 +254,31 @@ def check_liquidity_mining_opportunities(address: str, network: str) -> List[Dic
             "address": address,
             "description": "Check Solana liquidity mining"
         })
+    elif network == "polygon":
+        protocols = [
+            ("Aave", "https://api.aave.com/v3/market"),
+            ("QuickSwap", "https://api.quickswap.org/pools"),
+        ]
+        for name, url in protocols:
+            opportunities.append({
+                "type": "liquidity_mining",
+                "protocol": name,
+                "url": url,
+                "address": address,
+                "description": f"Check {name} liquidity mining"
+            })
+    elif network == "avalanche":
+        protocols = [
+            ("Trader Joe", "https://api.traderjoe.com/v1/pools"),
+        ]
+        for name, url in protocols:
+            opportunities.append({
+                "type": "liquidity_mining",
+                "protocol": name,
+                "url": url,
+                "address": address,
+                "description": f"Check {name} liquidity mining"
+            })
     return opportunities
 
 
@@ -264,7 +361,7 @@ def main():
     results = []
     for address in addresses:
         print(f"\nAnalyzing: {address}")
-        network = get_blockchain_info(address)
+        network = _get_blockchain_info(address)
         result = analyze_wallet(address, network.get("network", "ethereum"))
         results.append(result)
         opp_count = len(result['opportunities'])
