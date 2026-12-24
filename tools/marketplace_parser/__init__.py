@@ -1,0 +1,1 @@
+# MarketplaceParser - Пакет для PyPI

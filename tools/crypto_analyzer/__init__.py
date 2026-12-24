@@ -1,0 +1,1 @@
+# CryptoAnalyzer - Пакет для PyPI
